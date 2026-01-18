@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Visualization with Chart.js - W3.5 Activity 7</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Data Visualization Dashboard</h1>
+            <p>Transforming API data into beautiful charts with Chart.js</p>
+        </header>
+
+        <div class="controls">
+            <button id="loadWeatherData" class="btn btn-primary">Load Weather Data</button>
+            <button id="loadStockData" class="btn btn-secondary">Load Stock Data</button>
+            <button id="loadUserData" class="btn btn-accent">Load User Analytics</button>
+            <button id="clearCharts" class="btn btn-danger">Clear All Charts</button>
+        </div>
+
+        <div class="status" id="status">
+            <span class="status-indicator">Ready</span>
+        </div>
+
+        <div class="charts-grid">
+            <!-- Line Chart for Weather Data -->
+            <div class="chart-container">
+                <h3>🌡️ Weather Trends</h3>
+                <canvas id="weatherChart"></canvas>
+                <div class="chart-info">
+                    <small>Temperature data over the past week</small>
+                    <button id="downloadWeatherBtn" class="btn btn-secondary">Download Chart</button>
+                </div>
+            </div>
+
+            <!-- Bar Chart for Stock Data -->
+            <div class="chart-container">
+                <h3>📈 Stock Performance</h3>
+                <canvas id="stockChart"></canvas>
+                <div class="chart-info">
+                    <small>Stock prices comparison</small>
+                </div>
+            </div>
+
+            <!-- Doughnut Chart for User Analytics -->
+            <div class="chart-container">
+                <h3>👥 User Analytics</h3>
+                <canvas id="userChart"></canvas>
+                <div class="chart-info">
+                    <small>User activity breakdown</small>
+                </div>
+            </div>
+
+            <!-- Radar Chart for Performance Metrics -->
+            <div class="chart-container">
+                <h3>⚡ Performance Metrics</h3>
+                <canvas id="performanceChart"></canvas>
+                <div class="chart-info">
+                    <small>System performance indicators</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="data-preview">
+            <h3>📋 Raw Data Preview</h3>
+            <pre id="dataPreview">Click a button above to load and visualize data...</pre>
+        </div>
+        
+        <br>
+
+        <!-- Additional Example Charts (Step 1 & 2 Activities) -->
+        <div class="charts-grid">
+            <div class="chart-container">
+                <h3>🔰 Pokemon Battle Stats (API)</h3>
+                <canvas id="pokemonChart"></canvas>
+                <div class="chart-info">
+                    <label>
+                        Pokemon 1:
+                        <input id="pokemon1Input" type="text" placeholder="pikachu">
+                    </label>
+                    <label>
+                        Pokemon 2:
+                        <input id="pokemon2Input" type="text" placeholder="charmander">
+                    </label>
+                    <button id="compareBtn" class="btn btn-secondary">Compare</button>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3>⭐ Star Wars Character Heights (API)</h3>
+                <canvas id="characterChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h3>🌦️ Weather Forecast (API)</h3>
+                <canvas id="temperatureChart"></canvas>
+                <div class="chart-info">
+                    <label for="citySelect">City:
+                        <select id="citySelect">
+                            <option value="London">London</option>
+                            <option value="New York">New York</option>
+                            <option value="Tokyo">Tokyo</option>
+                            <option value="Sydney">Sydney</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3: Multiple Chart Types -->
+        <div class="charts-grid">
+            <div class="chart-container">
+                <h3>🌀 Pokemon Type Distribution (Doughnut)</h3>
+                <canvas id="typeChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h3>📉 Star Wars Height vs Mass (Scatter)</h3>
+                <canvas id="scatterChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h3>💧 Weather Humidity Levels (Bar)</h3>
+                <canvas id="humidityChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

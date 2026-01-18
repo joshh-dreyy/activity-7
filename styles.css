@@ -1,0 +1,315 @@
+/* W3.5 Activity 7: Chart.js Styling */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Arcade theme: dark background, neon accents, retro-style font */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+body {
+    font-family: 'Press Start 2P', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    /* Deep space / arcade blue background (no purple) */
+    background: radial-gradient(circle at top, #061826 0%, #020b16 40%, #00040a 100%);
+    min-height: 100vh;
+    color: #f5f5ff;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #fffbf2;
+}
+
+header h1 {
+    font-size: 2.1rem;
+    margin-bottom: 12px;
+    /* Cyan / teal glow instead of magenta */
+    text-shadow: 0 0 10px #00e5ff, 0 0 20px #00ffbf;
+}
+
+header p {
+    font-size: 0.75rem;
+    opacity: 0.9;
+    color: #b0a9ff;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
+}
+
+.btn:hover {
+    transform: translateY(-1px) scale(1.03);
+    box-shadow: 0 0 12px rgba(0, 255, 255, 0.8), 0 0 24px rgba(255, 0, 255, 0.6);
+}
+
+.btn-primary {
+    background: #00e676;
+    color: #050014;
+    border-color: #00ff95;
+}
+
+.btn-secondary {
+    background: #18ffff;
+    color: #050014;
+    border-color: #64ffda;
+}
+
+.btn-accent {
+    background: #ffea00;
+    color: #050014;
+    border-color: #ffd740;
+}
+
+.btn-danger {
+    background: #ff1744;
+    color: #fff5f5;
+    border-color: #ff5252;
+}
+
+.status {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.status-indicator {
+    display: inline-block;
+    padding: 8px 18px;
+    background: rgba(0, 12, 28, 0.95);
+    border-radius: 999px;
+    font-weight: 600;
+    color: #18ffff;
+    border: 1px solid rgba(24, 255, 255, 0.7);
+    box-shadow: 0 0 10px rgba(24, 255, 255, 0.6);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 8px rgba(24, 255, 255, 0.6);} 
+    50% { transform: scale(1.06); box-shadow: 0 0 16px rgba(0, 229, 255, 0.9);} 
+    100% { transform: scale(1); box-shadow: 0 0 8px rgba(24, 255, 255, 0.6);} 
+}
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.chart-container {
+    /* Dark navy gradient (no purple) */
+    background: radial-gradient(circle at top, rgba(5, 20, 40, 0.98) 0%, rgba(2, 12, 32, 0.96) 50%, rgba(0, 6, 20, 0.98) 100%);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 0 18px rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(135, 206, 250, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    position: relative;
+}
+
+.chart-container:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.6);
+    border-color: rgba(0, 229, 255, 0.9);
+}
+
+.chart-container h3 {
+    margin-bottom: 15px;
+    color: #ffea00;
+    font-size: 0.9rem;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 10px;
+}
+
+.chart-container canvas {
+    max-height: 300px;
+    width: 100% !important;
+    height: auto !important;
+}
+
+.chart-info {
+    margin-top: 10px;
+    text-align: center;
+}
+
+.chart-info small {
+    color: #9e9eeb;
+    font-style: italic;
+    font-size: 0.65rem;
+}
+
+.chart-info input {
+    margin: 4px 6px;
+    padding: 6px 8px;
+    min-width: 110px;
+    border-radius: 6px;
+    border: 1px solid rgba(24, 255, 255, 0.7);
+    background: #000814;
+    color: #f5f5ff;
+    font-size: 10px;
+}
+
+.chart-info input:focus {
+    outline: none;
+    box-shadow: 0 0 6px rgba(24, 255, 255, 0.8);
+}
+
+/* Different neon accent colors per main dashboard card (no purple) */
+.charts-grid:first-of-type .chart-container:nth-child(1) {
+    border-color: rgba(0, 255, 170, 0.7);
+    box-shadow: 0 0 18px rgba(0, 255, 170, 0.4);
+}
+
+.charts-grid:first-of-type .chart-container:nth-child(2) {
+    border-color: rgba(33, 150, 243, 0.7);
+    box-shadow: 0 0 18px rgba(33, 150, 243, 0.4);
+}
+
+.charts-grid:first-of-type .chart-container:nth-child(3) {
+    border-color: rgba(255, 152, 0, 0.8);
+    box-shadow: 0 0 18px rgba(255, 152, 0, 0.45);
+}
+
+.charts-grid:first-of-type .chart-container:nth-child(4) {
+    border-color: rgba(0, 229, 255, 0.9);
+    box-shadow: 0 0 18px rgba(0, 229, 255, 0.5);
+}
+
+/* Step 1/2 example charts – cyan / pink / blue mix (reduced purple) */
+.charts-grid:nth-of-type(3) .chart-container:nth-child(1) {
+    border-color: rgba(0, 255, 255, 0.8);
+}
+
+.charts-grid:nth-of-type(3) .chart-container:nth-child(2) {
+    border-color: rgba(255, 64, 129, 0.9);
+}
+
+ .charts-grid:nth-of-type(3) .chart-container:nth-child(3) {
+    border-color: rgba(0, 191, 255, 0.9);
+}
+
+/* Step 3 charts – green / yellow / blue */
+.charts-grid:nth-of-type(4) .chart-container:nth-child(1) {
+    border-color: rgba(0, 230, 118, 0.9);
+}
+
+.charts-grid:nth-of-type(4) .chart-container:nth-child(2) {
+    border-color: rgba(255, 234, 0, 0.9);
+}
+
+.charts-grid:nth-of-type(4) .chart-container:nth-child(3) {
+    border-color: rgba(3, 169, 244, 0.9);
+}
+
+.data-preview {
+    background: rgba(8, 4, 32, 0.95);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 0 18px rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(255, 0, 255, 0.3);
+}
+
+.data-preview h3 {
+    margin-bottom: 15px;
+    color: #ffea00;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 10px;
+}
+
+.data-preview pre {
+    background: #050014;
+    border: 1px solid rgba(24, 255, 255, 0.4);
+    border-radius: 8px;
+    padding: 15px;
+    overflow-x: auto;
+    font-size: 10px;
+    line-height: 1.4;
+    color: #e0e0ff;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+/* Loading animations */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.chart-container.loading::after {
+    content: 'LOADING...';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(5, 0, 20, 0.95);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    color: #18ffff;
+    border: 1px solid rgba(255, 0, 255, 0.7);
+    box-shadow: 0 0 16px rgba(255, 0, 255, 0.8);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .controls {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn {
+        width: 200px;
+    }
+
+    header h1 {
+        font-size: 2rem;
+    }
+}
+
+/* Chart-specific styling overrides */
+.chart-container#weather-container {
+    border-left: 4px solid #4CAF50;
+}
+
+.chart-container#stock-container {
+    border-left: 4px solid #2196F3;
+}
+
+.chart-container#user-container {
+    border-left: 4px solid #FF9800;
+}
+
+.chart-container#performance-container {
+    border-left: 4px solid #9C27B0;
+}
